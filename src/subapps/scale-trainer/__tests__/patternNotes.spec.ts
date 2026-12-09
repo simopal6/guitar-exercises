@@ -205,7 +205,7 @@ describe('major-e-shape-phrygian (same shape as "Scala maggiore (3)", root on th
   })
 })
 
-describe('minor-pentatonic (same shape as "Pentatonica", root on the 4th string\'s 1st finger)', () => {
+describe('minor-pentatonic (same shape as "Pentatonica (3)", root on the 4th string\'s 1st finger)', () => {
   const patternMinorPentatonic = PATTERNS.find((p) => p.id === 'minor-pentatonic')!
   const derived = derivePatternNotes(patternMinorPentatonic, MINOR_PENTATONIC_SCALE, STANDARD_TUNING)
 
@@ -298,4 +298,35 @@ describe('the other six modes of "Scala maggiore (10)"', () => {
       }
     })
   }
+})
+
+describe('"Pentatonica (10)" (same box as "Scala maggiore (10)", degrees 4 and 7 removed)', () => {
+  const major = PATTERNS.find((p) => p.id === 'major-pentatonic-a-shape')!
+  const minor = PATTERNS.find((p) => p.id === 'minor-pentatonic-a-shape')!
+
+  it('is exactly every major pentatonic note in the [2,5] window, 12 in all', () => {
+    expect(major.notes).toEqual(generateScaleBoxNotes(STANDARD_TUNING, MAJOR_PENTATONIC_SCALE, major.root, 2, 5))
+    expect(major.notes).toHaveLength(12)
+  })
+
+  it('is "Scala maggiore (10)" minus its degree 4 and 7 positions', () => {
+    const aShape = PATTERNS.find((p) => p.id === 'major-a-shape')!
+    const kept = derivePatternNotes(aShape, MAJOR_SCALE, STANDARD_TUNING).filter((n) => n.degree !== 4 && n.degree !== 7)
+    expect(kept.map((n) => `${6 - n.stringIndex}/${n.fret}`).sort()).toEqual(major.notes.map((n) => `${n.string}/${n.fret}`).sort())
+  })
+
+  it('has the major root on the 5th string\'s 4th finger and the minor root on its 1st finger', () => {
+    expect(major.root).toEqual({ string: 5, fret: 5 })
+    expect(major.root.fret - major.rootOffsetInBox).toBe(2)
+    expect(minor.root).toEqual({ string: 5, fret: 2 })
+    expect(minor.root.fret - minor.rootOffsetInBox).toBe(2)
+    expect(minor.notes).toEqual(major.notes)
+    expect(minor.shapeId).toBe(major.shapeId)
+  })
+
+  it('marks degrees 3 and 7 flat in the minor reading', () => {
+    for (const note of derivePatternNotes(minor, MINOR_PENTATONIC_SCALE, STANDARD_TUNING)) {
+      expect(note.flat).toBe(note.degree === 3 || note.degree === 7)
+    }
+  })
 })

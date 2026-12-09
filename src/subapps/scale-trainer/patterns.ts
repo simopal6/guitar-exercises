@@ -118,7 +118,7 @@ const aShapeModes: ScalePattern[] = [
   modeReading(aShape, 'locrian', LOCRIAN_SCALE.id, 'Locrian (vii°)', { string: 5, fret: 4 }),
 ]
 
-/** Every position of the "Pentatonica" shape — shared by its major and minor readings. */
+/** Every position of the "Pentatonica (3)" shape — shared by its major and minor readings. */
 const pentatonicNotes: ScalePatternNote[] = [
   { string: 6, fret: 3 },
   { string: 6, fret: 5 },
@@ -143,7 +143,7 @@ const patternPentatonic: ScalePattern = {
   id: 'major-pentatonic',
   shapeId: 'major-pentatonic',
   scaleId: MAJOR_PENTATONIC_SCALE.id,
-  label: 'Pentatonica',
+  label: 'Pentatonica (3)',
   scaleLabel: 'Pentatonica maggiore',
   root: patternARoot,
   rootOffsetInBox: 1,
@@ -151,18 +151,64 @@ const patternPentatonic: ScalePattern = {
 }
 
 /**
- * The "Pentatonica" shape again (same 12 positions), read from its relative
+ * The "Pentatonica (3)" shape again (same 12 positions), read from its relative
  * minor root (4th string, 1st finger): degrees 3 and 7 marked flat.
  */
 const patternMinorPentatonic: ScalePattern = {
   id: 'minor-pentatonic',
   shapeId: 'major-pentatonic',
   scaleId: MINOR_PENTATONIC_SCALE.id,
-  label: 'Pentatonica',
+  label: 'Pentatonica (3)',
   scaleLabel: 'Pentatonica minore',
   root: { string: 4, fret: 2 },
   rootOffsetInBox: 0, // root is the box's 1st fret (box = [2,5] for this root)
   notes: pentatonicNotes,
+}
+
+/** Every position of the "Pentatonica (10)" shape — shared by its major and minor readings. */
+const pentatonicAShapeNotes: ScalePatternNote[] = [
+  { string: 6, fret: 2 },
+  { string: 6, fret: 5 },
+  { string: 5, fret: 2 },
+  { string: 5, fret: 5 },
+  { string: 4, fret: 2 },
+  { string: 4, fret: 4 },
+  { string: 3, fret: 2 },
+  { string: 3, fret: 4 },
+  { string: 2, fret: 3 },
+  { string: 2, fret: 5 },
+  { string: 1, fret: 2 },
+  { string: 1, fret: 5 },
+]
+
+/**
+ * The same shape as "Scala maggiore (10)" (root on the 5th string, 4th
+ * finger, same box), without the major-only degrees 4 and 7.
+ */
+const patternPentatonicAShape: ScalePattern = {
+  id: 'major-pentatonic-a-shape',
+  shapeId: 'major-pentatonic-a-shape',
+  scaleId: MAJOR_PENTATONIC_SCALE.id,
+  label: 'Pentatonica (10)',
+  scaleLabel: 'Pentatonica maggiore',
+  root: MAJOR_A_SHAPE_ROOT,
+  rootOffsetInBox: 3, // root is the box's 4th fret (box = [2,5] for this root)
+  notes: pentatonicAShapeNotes,
+}
+
+/**
+ * The "Pentatonica (10)" shape again, read from its relative minor root
+ * (5th string, 1st finger): degrees 3 and 7 marked flat.
+ */
+const patternMinorPentatonicAShape: ScalePattern = {
+  id: 'minor-pentatonic-a-shape',
+  shapeId: 'major-pentatonic-a-shape',
+  scaleId: MINOR_PENTATONIC_SCALE.id,
+  label: 'Pentatonica (10)',
+  scaleLabel: 'Pentatonica minore',
+  root: { string: 5, fret: 2 },
+  rootOffsetInBox: 0, // root is the box's 1st fret (box = [2,5] for this root)
+  notes: pentatonicAShapeNotes,
 }
 
 /**
@@ -183,6 +229,8 @@ export const PATTERNS: ScalePattern[] = [
   ...aShapeModes,
   patternPentatonic,
   patternMinorPentatonic,
+  patternPentatonicAShape,
+  patternMinorPentatonicAShape,
 ]
 
 /** Every scale a shape offers, in list order. */

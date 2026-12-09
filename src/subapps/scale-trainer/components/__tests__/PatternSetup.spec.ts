@@ -33,14 +33,15 @@ describe('PatternSetup', () => {
       const wrapper = mount(PatternSetup, { props: { ...baseProps, mode: 'forma' } })
       expect(wrapper.text()).toContain('Scala maggiore (3)')
       expect(wrapper.text()).toContain('Scala maggiore (10)')
-      expect(wrapper.text()).toContain('Pentatonica')
+      expect(wrapper.text()).toContain('Pentatonica (3)')
+      expect(wrapper.text()).toContain('Pentatonica (10)')
     })
 
     it('emits select-shape when a shape pill is clicked', async () => {
       const wrapper = mount(PatternSetup, { props: { ...baseProps, mode: 'forma' } })
-      const shapeButton = wrapper.findAll('button').find((b) => b.text() === 'Pentatonica')!
+      const shapeButton = wrapper.findAll('button').find((b) => b.text() === 'Pentatonica (3)')!
       await shapeButton.trigger('click')
-      const pentatonicShapeId = PATTERNS.find((p) => p.label === 'Pentatonica')!.shapeId
+      const pentatonicShapeId = PATTERNS.find((p) => p.label === 'Pentatonica (3)')!.shapeId
       expect(wrapper.emitted('select-shape')).toEqual([[pentatonicShapeId]])
     })
 
@@ -56,7 +57,7 @@ describe('PatternSetup', () => {
       const wrapper = mount(PatternSetup, { props: { ...baseProps, mode: 'scala' } })
       expect(wrapper.text()).toContain('Scala maggiore (3)')
       expect(wrapper.text()).toContain('Scala maggiore (10)')
-      expect(wrapper.text()).toContain('Pentatonica')
+      expect(wrapper.text()).toContain('Pentatonica (3)')
       expect(wrapper.text()).not.toContain('Ionian')
     })
 
@@ -82,6 +83,7 @@ describe('PatternSetup', () => {
       expect(wrapper.text()).toContain('Pentatonica minore')
       expect(wrapper.text()).not.toContain('Ionian')
       expect(patternsOfShape('major-pentatonic').map((p) => p.scaleLabel)).toEqual(['Pentatonica maggiore', 'Pentatonica minore'])
+      expect(patternsOfShape('major-pentatonic-a-shape').map((p) => p.scaleLabel)).toEqual(['Pentatonica maggiore', 'Pentatonica minore'])
     })
 
     it('emits select-scale (not select-shape) when a scale pill is clicked', async () => {
