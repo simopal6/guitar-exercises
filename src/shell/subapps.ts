@@ -43,6 +43,13 @@ export const subApps: SubAppDefinition[] = [
     component: () => import('../subapps/mode-improv/ModeImprovView.vue'),
   },
   {
+    id: 'mode-quiz',
+    title: 'Quiz modi',
+    path: '/mode-quiz',
+    icon: '🧩',
+    component: () => import('../subapps/mode-quiz/ModeQuizView.vue'),
+  },
+  {
     id: 'song-trainer',
     title: 'Canzoni',
     path: '/songs',

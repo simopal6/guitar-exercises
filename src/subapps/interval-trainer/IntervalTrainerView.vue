@@ -4,7 +4,7 @@ import { useIntervalExercise } from './composables/useIntervalExercise'
 import QuestionCard from './components/QuestionCard.vue'
 import ChoiceButton from './components/ChoiceButton.vue'
 import SessionSetup from './components/SessionSetup.vue'
-import SessionResult from './components/SessionResult.vue'
+import SessionResult from '../../components/quiz/SessionResult.vue'
 
 const {
   modeId,

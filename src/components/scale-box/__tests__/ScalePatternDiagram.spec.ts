@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import ScalePatternDiagram from '../ScalePatternDiagram.vue'
-import { MAJOR_SCALE, STANDARD_TUNING } from '../../../theory'
+import { DORIAN_SCALE, MAJOR_SCALE, STANDARD_TUNING } from '../../../theory'
 import { derivePatternNotes, type DerivedNote } from '../patternNotes'
 import { PATTERNS } from '../../../subapps/scale-trainer/patterns'
 
@@ -174,6 +174,66 @@ describe('ScalePatternDiagram', () => {
       expect(mount(ScalePatternDiagram, { props }).find('[data-testid="fret-number"]').exists()).toBe(false)
       const labelled = mount(ScalePatternDiagram, { props: { ...props, showFretNumber: true } })
       expect(labelled.find('[data-testid="fret-number"]').text()).toBe('12fr')
+    })
+  })
+
+  describe('quiz options (neutral, highlighted position, feedback states, interactive)', () => {
+    const base = { notes: notesA, currentMidi: null, rootFret: patternA.root.fret, rootOffsetInBox: patternA.rootOffsetInBox }
+    const dorian = PATTERNS.find((p) => p.id === 'major-e-shape-dorian')!
+    const dorianNotes = derivePatternNotes(dorian, DORIAN_SCALE, STANDARD_TUNING)
+    const dorianBase = { notes: dorianNotes, currentMidi: null, rootFret: dorian.root.fret, rootOffsetInBox: dorian.rootOffsetInBox }
+    const dots = (wrapper: ReturnType<typeof mount>) => wrapper.findAll('circle').filter((c) => c.attributes('data-testid') !== 'note-target')
+
+    it('neutral: no degree colors, no b/# markers, no note names', () => {
+      const wrapper = mount(ScalePatternDiagram, { props: { ...dorianBase, neutral: true } })
+      expect(wrapper.findAll('text')).toHaveLength(0)
+      for (const dot of dots(wrapper)) {
+        expect(dot.attributes('style')).toBeUndefined()
+        expect(dot.classes()).toContain('fill-slate-400')
+        expect(dot.attributes('aria-label')).toBe('Nota')
+      }
+    })
+
+    it('highlightedPosition enlarges exactly one dot, even if another shares its pitch', () => {
+      const a = fakeNote({ stringIndex: 2, fret: 2, midi: 52 })
+      const b = fakeNote({ stringIndex: 1, fret: 7, midi: 52 })
+      const wrapper = mount(ScalePatternDiagram, {
+        props: { notes: [a, b], currentMidi: null, rootFret: 3, rootOffsetInBox: 1, neutral: true, highlightedPosition: { stringIndex: 2, fret: 2 } },
+      })
+      const radii = dots(wrapper).map((d) => d.attributes('r'))
+      expect(radii).toEqual(['18', '13'])
+      expect(dots(wrapper)[0].classes()).toContain('fill-indigo-500')
+    })
+
+    it('positionStates color dots green or red, over the neutral color', () => {
+      const [first, second] = notesA
+      const wrapper = mount(ScalePatternDiagram, {
+        props: {
+          ...base,
+          neutral: true,
+          positionStates: { [`${first.stringIndex}-${first.fret}`]: 'correct', [`${second.stringIndex}-${second.fret}`]: 'incorrect' },
+        },
+      })
+      expect(dots(wrapper)[0].classes()).toContain('fill-emerald-500')
+      expect(dots(wrapper)[1].classes()).toContain('fill-rose-500')
+      expect(dots(wrapper)[2].classes()).toContain('fill-slate-400')
+    })
+
+    it('draws no tap targets unless interactive', () => {
+      expect(mount(ScalePatternDiagram, { props: base }).findAll('[data-testid="note-target"]')).toHaveLength(0)
+    })
+
+    it('interactive: one large tap target per dot, emitting note-click on click and on Enter', async () => {
+      const wrapper = mount(ScalePatternDiagram, { props: { ...base, interactive: true } })
+      const targets = wrapper.findAll('[data-testid="note-target"]')
+      expect(targets).toHaveLength(notesA.length)
+      expect(Number(targets[0].attributes('r'))).toBeGreaterThan(18)
+      await targets[0].trigger('click')
+      await targets[1].trigger('keydown', { key: 'Enter' })
+      expect(wrapper.emitted('note-click')).toEqual([
+        [{ stringIndex: notesA[0].stringIndex, fret: notesA[0].fret, midi: notesA[0].midi }],
+        [{ stringIndex: notesA[1].stringIndex, fret: notesA[1].fret, midi: notesA[1].midi }],
+      ])
     })
   })
 })

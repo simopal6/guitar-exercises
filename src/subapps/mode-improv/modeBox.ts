@@ -1,26 +1,9 @@
 import { modeScale, positionToMidi, STANDARD_TUNING, type PitchClass } from '../../theory'
-import { MAJOR_E_SHAPE_NOTES, MAJOR_E_SHAPE_ROOT } from '../../components/scale-box/majorEShape'
-import { MAJOR_A_SHAPE_NOTES, MAJOR_A_SHAPE_ROOT } from '../../components/scale-box/majorAShape'
+import { MAJOR_SHAPES, type MajorShape, type MajorShapeId } from '../../components/scale-box/majorShapes'
 import { STANDARD_BOX_SIZE, stringToIndex, type ScalePatternNote } from '../../components/scale-box/pattern'
 import { derivePatternNotes, dropRedundantMarginNotes, type DerivedNote } from '../../components/scale-box/patternNotes'
 
-export type MajorShapeId = 'e' | 'a'
-
-export interface MajorShape {
-  id: MajorShapeId
-  label: string
-  /** Where the shape is written: the key's root, at this position. */
-  root: ScalePatternNote
-  notes: ScalePatternNote[]
-  /** The root's row within the 4-fret box (0 = first fret). */
-  rootOffsetInBox: number
-}
-
-/** The major scale shapes this exercise can use, in setup order. Both are written in a box starting at the 2nd fret. */
-export const MAJOR_SHAPES: MajorShape[] = [
-  { id: 'e', label: 'Scala maggiore (3)', root: MAJOR_E_SHAPE_ROOT, notes: MAJOR_E_SHAPE_NOTES, rootOffsetInBox: 1 },
-  { id: 'a', label: 'Scala maggiore (10)', root: MAJOR_A_SHAPE_ROOT, notes: MAJOR_A_SHAPE_NOTES, rootOffsetInBox: 3 },
-]
+export { MAJOR_SHAPES, type MajorShape, type MajorShapeId }
 
 /** Lowest fret a box may start on: any lower and it would touch the nut. */
 const LOWEST_BOX_START = 2

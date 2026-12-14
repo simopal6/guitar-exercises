@@ -1,0 +1,645 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ChoiceButton > renders a shape choice, state correct, disabled 1`] = `
+"<button type="button" disabled="" class="w-full rounded-xl border p-3 font-medium transition-colors disabled:cursor-default flex justify-center border-emerald-500 bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"><svg viewBox="0 0 296 210" style="width: 296px; max-width: 100%; height: auto;" class="select-none" role="img" aria-label="Guitar fretboard">
+    <line x1="8" x2="288" y1="182" y2="182" class="stroke-slate-400 dark:stroke-slate-500" stroke-width="1.5"></line>
+    <line x1="8" x2="288" y1="148" y2="148" class="stroke-slate-400 dark:stroke-slate-500" stroke-width="1.5"></line>
+    <line x1="8" x2="288" y1="114" y2="114" class="stroke-slate-400 dark:stroke-slate-500" stroke-width="1.5"></line>
+    <line x1="8" x2="288" y1="80" y2="80" class="stroke-slate-400 dark:stroke-slate-500" stroke-width="1.5"></line>
+    <line x1="8" x2="288" y1="46" y2="46" class="stroke-slate-400 dark:stroke-slate-500" stroke-width="1.5"></line>
+    <line x1="8" x2="288" y1="12" y2="12" class="stroke-slate-400 dark:stroke-slate-500" stroke-width="1.5"></line>
+    <line x1="8" x2="8" y1="12" y2="182" class="stroke-slate-500 dark:stroke-slate-400" stroke-width="1.5"></line>
+    <line x1="64" x2="64" y1="12" y2="182" class="stroke-slate-500 dark:stroke-slate-400" stroke-width="1.5"></line>
+    <line x1="120" x2="120" y1="12" y2="182" class="stroke-slate-500 dark:stroke-slate-400" stroke-width="1.5"></line>
+    <line x1="176" x2="176" y1="12" y2="182" class="stroke-slate-500 dark:stroke-slate-400" stroke-width="1.5"></line>
+    <line x1="232" x2="232" y1="12" y2="182" class="stroke-slate-500 dark:stroke-slate-400" stroke-width="1.5"></line>
+    <line x1="288" x2="288" y1="12" y2="182" class="stroke-slate-500 dark:stroke-slate-400" stroke-width="1.5"></line>
+    <circle cx="92" cy="97" r="3" class="fill-slate-300 dark:fill-slate-600"></circle>
+    <circle cx="204" cy="97" r="3" class="fill-slate-300 dark:fill-slate-600"></circle>
+    <!--v-if-->
+    <g><text x="36" y="196" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 text-[10px]">2</text><text x="92" y="196" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 text-[10px]">3</text><text x="148" y="196" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 text-[10px]">4</text><text x="204" y="196" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 text-[10px]">5</text><text x="260" y="196" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 text-[10px]">6</text></g>
+    <g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <g>
+          <circle cx="92" cy="182" r="10" class="fill-indigo-500 stroke-indigo-700" stroke-width="1.5"></circle>
+          <!--v-if-->
+        </g>
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+    </g>
+    <g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <g>
+          <circle cx="204" cy="148" r="10" class="fill-emerald-500 stroke-emerald-700" stroke-width="1.5"></circle>
+          <!--v-if-->
+        </g>
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+    </g>
+    <g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+    </g>
+    <g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+    </g>
+    <g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+    </g>
+    <g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+    </g>
+  </svg></button>"
+`;
+
+exports[`ChoiceButton > renders a shape choice, state idle, disabled 1`] = `
+"<button type="button" disabled="" class="w-full rounded-xl border p-3 font-medium transition-colors disabled:cursor-default flex justify-center border-slate-200 bg-white hover:border-indigo-300 dark:border-slate-700 dark:bg-slate-900"><svg viewBox="0 0 296 210" style="width: 296px; max-width: 100%; height: auto;" class="select-none" role="img" aria-label="Guitar fretboard">
+    <line x1="8" x2="288" y1="182" y2="182" class="stroke-slate-400 dark:stroke-slate-500" stroke-width="1.5"></line>
+    <line x1="8" x2="288" y1="148" y2="148" class="stroke-slate-400 dark:stroke-slate-500" stroke-width="1.5"></line>
+    <line x1="8" x2="288" y1="114" y2="114" class="stroke-slate-400 dark:stroke-slate-500" stroke-width="1.5"></line>
+    <line x1="8" x2="288" y1="80" y2="80" class="stroke-slate-400 dark:stroke-slate-500" stroke-width="1.5"></line>
+    <line x1="8" x2="288" y1="46" y2="46" class="stroke-slate-400 dark:stroke-slate-500" stroke-width="1.5"></line>
+    <line x1="8" x2="288" y1="12" y2="12" class="stroke-slate-400 dark:stroke-slate-500" stroke-width="1.5"></line>
+    <line x1="8" x2="8" y1="12" y2="182" class="stroke-slate-500 dark:stroke-slate-400" stroke-width="1.5"></line>
+    <line x1="64" x2="64" y1="12" y2="182" class="stroke-slate-500 dark:stroke-slate-400" stroke-width="1.5"></line>
+    <line x1="120" x2="120" y1="12" y2="182" class="stroke-slate-500 dark:stroke-slate-400" stroke-width="1.5"></line>
+    <line x1="176" x2="176" y1="12" y2="182" class="stroke-slate-500 dark:stroke-slate-400" stroke-width="1.5"></line>
+    <line x1="232" x2="232" y1="12" y2="182" class="stroke-slate-500 dark:stroke-slate-400" stroke-width="1.5"></line>
+    <line x1="288" x2="288" y1="12" y2="182" class="stroke-slate-500 dark:stroke-slate-400" stroke-width="1.5"></line>
+    <circle cx="92" cy="97" r="3" class="fill-slate-300 dark:fill-slate-600"></circle>
+    <circle cx="204" cy="97" r="3" class="fill-slate-300 dark:fill-slate-600"></circle>
+    <!--v-if-->
+    <g><text x="36" y="196" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 text-[10px]">2</text><text x="92" y="196" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 text-[10px]">3</text><text x="148" y="196" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 text-[10px]">4</text><text x="204" y="196" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 text-[10px]">5</text><text x="260" y="196" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 text-[10px]">6</text></g>
+    <g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <g>
+          <circle cx="92" cy="182" r="10" class="fill-indigo-500 stroke-indigo-700" stroke-width="1.5"></circle>
+          <!--v-if-->
+        </g>
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+    </g>
+    <g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <g>
+          <circle cx="204" cy="148" r="10" class="fill-emerald-500 stroke-emerald-700" stroke-width="1.5"></circle>
+          <!--v-if-->
+        </g>
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+    </g>
+    <g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+    </g>
+    <g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+    </g>
+    <g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+    </g>
+    <g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+    </g>
+  </svg></button>"
+`;
+
+exports[`ChoiceButton > renders a shape choice, state incorrect, disabled 1`] = `
+"<button type="button" disabled="" class="w-full rounded-xl border p-3 font-medium transition-colors disabled:cursor-default flex justify-center border-rose-500 bg-rose-50 text-rose-700 dark:bg-rose-950 dark:text-rose-300"><svg viewBox="0 0 296 210" style="width: 296px; max-width: 100%; height: auto;" class="select-none" role="img" aria-label="Guitar fretboard">
+    <line x1="8" x2="288" y1="182" y2="182" class="stroke-slate-400 dark:stroke-slate-500" stroke-width="1.5"></line>
+    <line x1="8" x2="288" y1="148" y2="148" class="stroke-slate-400 dark:stroke-slate-500" stroke-width="1.5"></line>
+    <line x1="8" x2="288" y1="114" y2="114" class="stroke-slate-400 dark:stroke-slate-500" stroke-width="1.5"></line>
+    <line x1="8" x2="288" y1="80" y2="80" class="stroke-slate-400 dark:stroke-slate-500" stroke-width="1.5"></line>
+    <line x1="8" x2="288" y1="46" y2="46" class="stroke-slate-400 dark:stroke-slate-500" stroke-width="1.5"></line>
+    <line x1="8" x2="288" y1="12" y2="12" class="stroke-slate-400 dark:stroke-slate-500" stroke-width="1.5"></line>
+    <line x1="8" x2="8" y1="12" y2="182" class="stroke-slate-500 dark:stroke-slate-400" stroke-width="1.5"></line>
+    <line x1="64" x2="64" y1="12" y2="182" class="stroke-slate-500 dark:stroke-slate-400" stroke-width="1.5"></line>
+    <line x1="120" x2="120" y1="12" y2="182" class="stroke-slate-500 dark:stroke-slate-400" stroke-width="1.5"></line>
+    <line x1="176" x2="176" y1="12" y2="182" class="stroke-slate-500 dark:stroke-slate-400" stroke-width="1.5"></line>
+    <line x1="232" x2="232" y1="12" y2="182" class="stroke-slate-500 dark:stroke-slate-400" stroke-width="1.5"></line>
+    <line x1="288" x2="288" y1="12" y2="182" class="stroke-slate-500 dark:stroke-slate-400" stroke-width="1.5"></line>
+    <circle cx="92" cy="97" r="3" class="fill-slate-300 dark:fill-slate-600"></circle>
+    <circle cx="204" cy="97" r="3" class="fill-slate-300 dark:fill-slate-600"></circle>
+    <!--v-if-->
+    <g><text x="36" y="196" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 text-[10px]">2</text><text x="92" y="196" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 text-[10px]">3</text><text x="148" y="196" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 text-[10px]">4</text><text x="204" y="196" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 text-[10px]">5</text><text x="260" y="196" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 text-[10px]">6</text></g>
+    <g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <g>
+          <circle cx="92" cy="182" r="10" class="fill-indigo-500 stroke-indigo-700" stroke-width="1.5"></circle>
+          <!--v-if-->
+        </g>
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+    </g>
+    <g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <g>
+          <circle cx="204" cy="148" r="10" class="fill-emerald-500 stroke-emerald-700" stroke-width="1.5"></circle>
+          <!--v-if-->
+        </g>
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+    </g>
+    <g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+    </g>
+    <g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+    </g>
+    <g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+    </g>
+    <g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+    </g>
+  </svg></button>"
+`;
+
+exports[`ChoiceButton > renders a shape choice, state selected, disabled 1`] = `
+"<button type="button" disabled="" class="w-full rounded-xl border p-3 font-medium transition-colors disabled:cursor-default flex justify-center border-indigo-400 bg-indigo-50 dark:border-indigo-500 dark:bg-indigo-950"><svg viewBox="0 0 296 210" style="width: 296px; max-width: 100%; height: auto;" class="select-none" role="img" aria-label="Guitar fretboard">
+    <line x1="8" x2="288" y1="182" y2="182" class="stroke-slate-400 dark:stroke-slate-500" stroke-width="1.5"></line>
+    <line x1="8" x2="288" y1="148" y2="148" class="stroke-slate-400 dark:stroke-slate-500" stroke-width="1.5"></line>
+    <line x1="8" x2="288" y1="114" y2="114" class="stroke-slate-400 dark:stroke-slate-500" stroke-width="1.5"></line>
+    <line x1="8" x2="288" y1="80" y2="80" class="stroke-slate-400 dark:stroke-slate-500" stroke-width="1.5"></line>
+    <line x1="8" x2="288" y1="46" y2="46" class="stroke-slate-400 dark:stroke-slate-500" stroke-width="1.5"></line>
+    <line x1="8" x2="288" y1="12" y2="12" class="stroke-slate-400 dark:stroke-slate-500" stroke-width="1.5"></line>
+    <line x1="8" x2="8" y1="12" y2="182" class="stroke-slate-500 dark:stroke-slate-400" stroke-width="1.5"></line>
+    <line x1="64" x2="64" y1="12" y2="182" class="stroke-slate-500 dark:stroke-slate-400" stroke-width="1.5"></line>
+    <line x1="120" x2="120" y1="12" y2="182" class="stroke-slate-500 dark:stroke-slate-400" stroke-width="1.5"></line>
+    <line x1="176" x2="176" y1="12" y2="182" class="stroke-slate-500 dark:stroke-slate-400" stroke-width="1.5"></line>
+    <line x1="232" x2="232" y1="12" y2="182" class="stroke-slate-500 dark:stroke-slate-400" stroke-width="1.5"></line>
+    <line x1="288" x2="288" y1="12" y2="182" class="stroke-slate-500 dark:stroke-slate-400" stroke-width="1.5"></line>
+    <circle cx="92" cy="97" r="3" class="fill-slate-300 dark:fill-slate-600"></circle>
+    <circle cx="204" cy="97" r="3" class="fill-slate-300 dark:fill-slate-600"></circle>
+    <!--v-if-->
+    <g><text x="36" y="196" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 text-[10px]">2</text><text x="92" y="196" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 text-[10px]">3</text><text x="148" y="196" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 text-[10px]">4</text><text x="204" y="196" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 text-[10px]">5</text><text x="260" y="196" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 text-[10px]">6</text></g>
+    <g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <g>
+          <circle cx="92" cy="182" r="10" class="fill-indigo-500 stroke-indigo-700" stroke-width="1.5"></circle>
+          <!--v-if-->
+        </g>
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+    </g>
+    <g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <g>
+          <circle cx="204" cy="148" r="10" class="fill-emerald-500 stroke-emerald-700" stroke-width="1.5"></circle>
+          <!--v-if-->
+        </g>
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+    </g>
+    <g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+    </g>
+    <g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+    </g>
+    <g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+    </g>
+    <g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+      <g>
+        <!--v-if-->
+        <!--v-if-->
+      </g>
+    </g>
+  </svg></button>"
+`;
+
+exports[`ChoiceButton > renders a text choice, state correct 1`] = `"<button type="button" class="w-full rounded-xl border p-3 font-medium transition-colors disabled:cursor-default text-left text-lg border-emerald-500 bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">3 semitoni</button>"`;
+
+exports[`ChoiceButton > renders a text choice, state idle 1`] = `"<button type="button" class="w-full rounded-xl border p-3 font-medium transition-colors disabled:cursor-default text-left text-lg border-slate-200 bg-white hover:border-indigo-300 dark:border-slate-700 dark:bg-slate-900">3 semitoni</button>"`;
+
+exports[`ChoiceButton > renders a text choice, state incorrect 1`] = `"<button type="button" class="w-full rounded-xl border p-3 font-medium transition-colors disabled:cursor-default text-left text-lg border-rose-500 bg-rose-50 text-rose-700 dark:bg-rose-950 dark:text-rose-300">3 semitoni</button>"`;
+
+exports[`ChoiceButton > renders a text choice, state selected 1`] = `"<button type="button" class="w-full rounded-xl border p-3 font-medium transition-colors disabled:cursor-default text-left text-lg border-indigo-400 bg-indigo-50 dark:border-indigo-500 dark:bg-indigo-950">3 semitoni</button>"`;

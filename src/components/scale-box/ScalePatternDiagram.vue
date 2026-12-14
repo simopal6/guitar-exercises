@@ -13,6 +13,18 @@ const props = defineProps<{
   rootOffsetInBox: number
   /** Labels the standard box's first fret (e.g. "7fr") — needed once the box can sit anywhere on the neck, since the diagram has no other position cue. */
   showFretNumber?: boolean
+  /** Every dot in one plain color, with no degree colors and no b/# markers — for a quiz, where they would give the answer away. */
+  neutral?: boolean
+  /** One exact position to emphasize (bigger, accent color) — unlike currentMidi, never every dot sharing its pitch. */
+  highlightedPosition?: { stringIndex: number; fret: number } | null
+  /** Feedback colors keyed by positionKey ("stringIndex-fret"); they win over the neutral or degree color. */
+  positionStates?: Record<string, 'correct' | 'incorrect'>
+  /** Makes every dot tappable, through a hit area much larger than the dot itself. */
+  interactive?: boolean
+}>()
+
+const emit = defineEmits<{
+  'note-click': [note: { stringIndex: number; fret: number; midi: number }]
 }>()
 
 const STRING_COUNT = 6
@@ -28,6 +40,9 @@ const DOT_RADIUS = 13
 // it stays readable without relying on a color that must work in both themes.
 const CURRENT_DOT_RADIUS = 18
 const MARGIN_ROWS = 1 // on each side of the standard box
+// Almost half a cell: big enough for a finger on a phone, yet never
+// overlapping the neighboring string's target.
+const HIT_RADIUS = 22
 
 const DOT_STROKE_WIDTH = 2
 const DOT_STROKE_OPACITY = 0.6
@@ -75,6 +90,38 @@ function fretLineY(lineIndex: number): number {
 /** Every fret gets its own full cell — including fretStart — so the dot always sits centered between two fret wires, never on one. */
 function fretDotY(fret: number): number {
   return fretLineY(fret - fretStart.value) + CELL_HEIGHT / 2
+}
+
+function positionKey(note: { stringIndex: number; fret: number }): string {
+  return `${note.stringIndex}-${note.fret}`
+}
+
+function isHighlighted(note: DerivedNote): boolean {
+  const target = props.highlightedPosition
+  return !!target && target.stringIndex === note.stringIndex && target.fret === note.fret
+}
+
+function dotRadius(note: DerivedNote): number {
+  return note.midi === props.currentMidi || isHighlighted(note) ? CURRENT_DOT_RADIUS : DOT_RADIUS
+}
+
+const STATE_CLASSES = { correct: 'fill-emerald-500', incorrect: 'fill-rose-500' } as const
+
+/** A Tailwind fill class for quiz colors, or null to keep the degree color (inline style). */
+function dotFillClass(note: DerivedNote): string | null {
+  const state = props.positionStates?.[positionKey(note)]
+  if (state) return STATE_CLASSES[state]
+  if (isHighlighted(note)) return 'fill-indigo-500'
+  if (props.neutral) return 'fill-slate-400 dark:fill-slate-500'
+  return null
+}
+
+// Drawn after (so on top of) every dot. An empty list rather than a v-if
+// keeps the markup of non-interactive diagrams exactly as it was.
+const hitTargets = computed(() => (props.interactive ? props.notes : []))
+
+function onNoteClick(note: DerivedNote): void {
+  emit('note-click', { stringIndex: note.stringIndex, fret: note.fret, midi: note.midi })
 }
 
 // Defensive: a note outside the 6-fret window means the pattern's hard-coded
@@ -144,17 +191,17 @@ watchEffect(() => {
       <circle
         :cx="stringX(note.stringIndex)"
         :cy="fretDotY(note.fret)"
-        :r="note.midi === currentMidi ? CURRENT_DOT_RADIUS : DOT_RADIUS"
-        :style="{ fill: note.color }"
+        :r="dotRadius(note)"
+        :style="dotFillClass(note) ? undefined : { fill: note.color }"
         :stroke-width="DOT_STROKE_WIDTH"
         :stroke-opacity="DOT_STROKE_OPACITY"
-        class="stroke-white dark:stroke-slate-950"
-        :aria-label="note.noteName"
+        :class="['stroke-white dark:stroke-slate-950', dotFillClass(note)]"
+        :aria-label="neutral ? 'Nota' : note.noteName"
       />
       <!-- Marks a flattened (e.g. Dorian's b3/b7) or raised (Lydian's #4) degree without touching its color, which stays keyed to the plain degree number.
            White fill with a black outline (via stroke + paint-order) keeps the sign legible against any of the 7 degree colors. -->
       <text
-        v-if="note.flat || note.sharp"
+        v-if="!neutral && (note.flat || note.sharp)"
         :x="stringX(note.stringIndex)"
         :y="fretDotY(note.fret)"
         text-anchor="middle"
@@ -168,6 +215,22 @@ watchEffect(() => {
         paint-order="stroke"
       >{{ note.flat ? 'b' : '#' }}</text>
     </template>
+
+    <circle
+      v-for="note in hitTargets"
+      :key="`target-${note.stringIndex}-${note.fret}`"
+      :cx="stringX(note.stringIndex)"
+      :cy="fretDotY(note.fret)"
+      :r="HIT_RADIUS"
+      fill="transparent"
+      class="cursor-pointer outline-none"
+      role="button"
+      tabindex="0"
+      aria-label="Tocca questa nota"
+      data-testid="note-target"
+      @click="onNoteClick(note)"
+      @keydown.enter.prevent="onNoteClick(note)"
+    />
   </svg>
   </div>
 </template>
